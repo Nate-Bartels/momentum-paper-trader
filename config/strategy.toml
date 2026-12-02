@@ -1,0 +1,41 @@
+# FROZEN strategy parameters for the 6-month paper-trading test. Do not edit during the test;
+# if you must, record the change in CHANGES.md (the fingerprint below will no longer match).
+[meta]
+selected_variant = "R2: wide exits, 10 names, regime 0% when weak"
+frozen_at = "2026-12-02T02:17:59+00:00"
+fingerprint = "eb20d9bc7cb6"
+
+[strategy]
+min_price = 10.0
+min_dollar_vol = 20000000.0
+min_history = 260
+w_mom12_1 = 0.3
+w_mom6 = 0.3
+w_mom3 = 0.15
+w_near_high = 0.15
+w_volume = 0.1
+vol_adjust = false
+entry_top_pct = 0.05
+require_rs_positive = true
+breakout = "none"
+pullback_depth = 0.05
+max_extension_atr = 10.0
+max_positions = 10
+target_weight = 0.1
+max_weight = 0.1
+sizing = "fixed"
+risk_per_trade = 0.01
+max_per_sector = 4
+max_corr = 0.85
+regime = "sma200"
+regime_confirm_days = 2
+weak_exposure = 0.0
+strong_exposure = 1.0
+stop = "fixed"
+stop_pct = 0.25
+stop_atr_mult = 3.0
+trend_exit_days = 0
+exit_rank_pct = 0.2
+trim_above_weight = 0.2
+slippage_bps = 10.0
+commission_per_share = 0.0

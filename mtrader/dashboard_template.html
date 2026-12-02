@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum Paper-Trading Dashboard</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f4f4f1;--surface-1:#fcfcfb;--border:#e2e1dc;--grid:#ecebe6;--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#77766f;
+ --series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--good:#0ca30c;--warning:#fab219;--critical:#d03b3b;--dd:#d03b3b}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#111110;--surface-1:#1a1a19;--border:#2e2e2b;--grid:#262624;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#8f8e86;
+ --series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--dd:#e66767}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.viz-root{background:var(--bg);color:var(--text-primary);min-height:100vh;padding:24px clamp(12px,3vw,40px) 60px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:16px 0 6px;color:var(--text-secondary);font-weight:600}
+.sub{color:var(--text-secondary);font-size:13px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);background:var(--surface-1);border-radius:999px;padding:4px 12px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .k{font-size:12px;color:var(--text-secondary)}.tile .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .n{font-size:12px;color:var(--text-muted)}
+.verdict{font-size:15px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
+td.l,th.l{text-align:left}.reason{color:var(--text-secondary);max-width:520px;text-align:left}
+.scroll{max-height:420px;overflow:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:14px;height:3px;border-radius:2px}
+.chart{position:relative}.chart svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:5}
+.tabs button{font:inherit;border:1px solid var(--border);background:transparent;color:var(--text-secondary);padding:4px 10px;border-radius:6px;cursor:pointer;margin-right:4px}
+.tabs button.on{background:var(--text-primary);color:var(--surface-1)}
+.bar{height:8px;border-radius:4px;background:var(--series-1)}
+.muted{color:var(--text-muted)}.pos{color:var(--good)}.neg{color:var(--critical)}
+.kill{border-left:4px solid var(--warning)}
+code{background:var(--grid);padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body><div class="viz-root" id="app"></div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const usd = (x, d=0) => x==null ? '–' : (x<0?'-':'') + '$' + Math.abs(x).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (x, d=2, sign=true) => x==null ? '–' : (sign && x>0 ? '+' : '') + (x*100).toFixed(d) + '%';
+const num = (x, d=2) => x==null ? '–' : Number(x).toFixed(d);
+const cls = (x) => x==null ? '' : x>0 ? 'pos' : x<0 ? 'neg' : '';
+const esc = (s) => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS = {Strategy:'var(--series-1)', SPY:'var(--series-2)', MTUM:'var(--series-3)'};
+
+function lineChart(series, {height=300, fmt=usd, log=false, area=false}={}) {
+  // series: [{name, color, pts:[[date,val]]}] ; one shared y-axis, crosshair + tooltip
+  const wrap = $('<div class="chart"></div>'); const tip = $('<div class="tip"></div>');
+  const W = 900, H = height, m = {l:64, r:70, t:10, b:26};
+  const all = series.flatMap(s => s.pts.map(p => p[1]));
+  if (!all.length) { wrap.append($('<div class="muted">No data yet.</div>')); return wrap; }
+  const dates = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort();
+  const xi = new Map(dates.map((d,i)=>[d,i]));
+  let lo = Math.min(...all), hi = Math.max(...all); if (area) hi = Math.max(hi, 0);
+  if (lo === hi) { const e = Math.abs(lo) * 0.05 || 0.01; lo -= e; hi += e; }
+  const tf = log ? Math.log : (v=>v); const pad = (tf(hi)-tf(lo))*0.06;
+  const y0 = tf(lo) - (area?0:pad), y1 = tf(hi) + pad;
+  const X = i => m.l + (dates.length<2 ? 0 : i/(dates.length-1)) * (W-m.l-m.r);
+  const Y = v => m.t + (1 - (tf(v)-y0)/(y1-y0)) * (H-m.t-m.b);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  const ticks = 5;
+  for (let k=0;k<=ticks;k++){ const tv = y0 + (y1-y0)*k/ticks; const v = log?Math.exp(tv):tv; const y=Y(v);
+    svg += `<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${fmt(v)}</text>`; }
+  const nx = Math.min(6, dates.length);
+  for (let k=0;k<nx;k++){ const i = Math.round(k*(dates.length-1)/Math.max(nx-1,1)); svg += `<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${dates[i]}</text>`; }
+  series.forEach(s => {
+    const d = s.pts.map((p,j)=>`${j?'L':'M'}${X(xi.get(p[0])).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+    if (area) svg += `<path d="${d}L${X(xi.get(s.pts.at(-1)[0]))},${Y(0)}L${X(xi.get(s.pts[0][0]))},${Y(0)}Z" fill="${s.color}" opacity=".18"/>`;
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`;
+    if (series.length>1 && s.pts.length) { const lp = s.pts.at(-1); svg += `<text x="${X(xi.get(lp[0]))+6}" y="${Y(lp[1])+4}" font-size="11" fill="var(--text-secondary)">${s.name}</text>`; }
+  });
+  svg += `<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--text-muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  series.forEach((s,k)=> svg += `<circle class="hd hd${k}" r="4.5" fill="${s.color}" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>`);
+  svg += `<rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/></svg>`;
+  const el = $(svg); wrap.append(el); wrap.append(tip);
+  const maps = series.map(s => new Map(s.pts));
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect(); const sx = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(dates.length-1, Math.round((sx-m.l)/(W-m.l-m.r)*(dates.length-1)))); const d = dates[i];
+    el.querySelector('.xh').setAttribute('x1', X(i)); el.querySelector('.xh').setAttribute('x2', X(i)); el.querySelector('.xh').setAttribute('visibility','visible');
+    let rows = `<div style="color:var(--text-secondary);margin-bottom:4px">${d}</div>`;
+    series.forEach((s,k) => { const v = maps[k].get(d); const c = el.querySelector('.hd'+k);
+      if (v==null) { c.setAttribute('visibility','hidden'); return; }
+      c.setAttribute('cx', X(i)); c.setAttribute('cy', Y(v)); c.setAttribute('visibility','visible');
+      rows += `<div><span class="sw" style="display:inline-block;background:${s.color};margin-right:6px;vertical-align:middle"></span>${s.name}: <b>${fmt(v)}</b></div>`; });
+    tip.innerHTML = rows; tip.style.display = 'block';
+    const px = (X(i)/W)*r.width; tip.style.left = (px > r.width*0.6 ? px - tip.offsetWidth - 12 : px + 12) + 'px'; tip.style.top = '8px';
+  });
+  el.addEventListener('mouseleave', () => { tip.style.display='none'; el.querySelectorAll('.hd,.xh').forEach(n=>n.setAttribute('visibility','hidden')); });
+  return wrap;
+}
+const legend = (names) => $(`<div class="legend">${names.map(n=>`<span><i class="sw" style="background:${COLORS[n]||'var(--series-1)'}"></i>${n}</span>`).join('')}</div>`);
+function table(cols, rows, {scroll=false}={}) {
+  const h = `<table><thead><tr>${cols.map(c=>`<th class="${c.l?'l':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr>${cols.map(c=>{const v=c.f?c.f(r):esc(r[c.k]); return `<td class="${c.l?'l':''} ${c.c?c.c(r):''} ${c.reason?'reason':''}">${v}</td>`}).join('')}</tr>`).join('') ||
+    `<tr><td class="l muted" colspan="${cols.length}">None yet.</td></tr>`}</tbody></table>`;
+  return $(scroll ? `<div class="scroll">${h}</div>` : `<div>${h}</div>`);
+}
+function card(title, ...kids) { const c = $(`<section class="card"><h2>${title}</h2></section>`); kids.forEach(k=>k&&c.append(k)); return c; }
+
+function render() {
+  const app = document.getElementById('app'); const L = DATA.live || {}; const meta = L.meta || {}; const st = L.stats || {};
+  const S = st.Strategy || {};
+  const runs = L.runs || []; const lastOk = runs.find(r=>r.status==='ok'); const lastErr = runs.find(r=>r.status==='error');
+  const ageH = lastOk ? (Date.now() - new Date(lastOk.time))/36e5 : null;
+  const healthy = lastOk && ageH < 30 && !(lastErr && new Date(lastErr.time) > new Date(lastOk.time));
+  const mode = (DATA.trading_mode||'active').toUpperCase();
+  const dayN = meta.start_date ? Math.max(0, Math.round((Date.now() - new Date(meta.start_date))/864e5)) : 0;
+  app.append($(`<div class="top"><div><h1>Momentum Paper-Trading System</h1>
+    <div class="sub">Simulated money only · Alpaca paper account · ${meta.start_date ? `Experiment ${meta.start_date} → ${meta.end_date} (day ${dayN} of ~182)` : 'Not started yet'} · strategy <code>${esc(meta.strategy_fingerprint||'–')}</code></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill"><i class="dot" style="background:${healthy?'var(--good)':'var(--critical)'}"></i>${healthy?'Running':'Check health'} · last OK run ${lastOk? (ageH<1? Math.round(ageH*60)+' min':ageH.toFixed(1)+' h')+' ago':'never'}</span>
+    <span class="pill"><i class="dot" style="background:${mode==='ACTIVE'?'var(--good)':'var(--warning)'}"></i>Trading: ${mode}</span>
+    <span class="pill">Regime: ${esc(meta.regime||'–')}</span></div></div>`));
+  if (L.empty) { app.append(card('Waiting for first data', $(`<p class="sub">The engine has not recorded an end-of-day snapshot yet. It appears after the first trading session closes.</p>`))); }
+  else {
+    const ex1 = S.excess_vs_SPY, ex2 = S.excess_vs_MTUM;
+    const word = (x,b) => x==null ? '' : `<span class="${cls(x)}">${x>=0?'▲ Outperforming':'▼ Underperforming'} ${b} by ${pct(Math.abs(x),2,false)}</span>`;
+    app.append($(`<div class="card"><div class="verdict">${word(ex1,'SPY')} &nbsp;·&nbsp; ${word(ex2,'MTUM')}</div><div class="sub">Same start date and $ amount; benchmarks are dividend-adjusted (total return); strategy is net of all simulated fills.</div></div>`));
+    const P = L.pnl, TS = L.trade_stats || {};
+    const tiles = [['Portfolio value', usd(S.value), `start ${usd(P.start_equity)}`], ['Total P&L', `<span class="${cls(P.total)}">${usd(P.total)}</span>`, pct(S.total_return)],
+      ['vs SPY', `<span class="${cls(ex1)}">${pct(ex1)}</span>`, `SPY ${pct((st.SPY||{}).total_return)}`], ['vs MTUM', `<span class="${cls(ex2)}">${pct(ex2)}</span>`, `MTUM ${pct((st.MTUM||{}).total_return)}`],
+      ['Cash', usd(P.cash), `invested ${usd(P.invested)}`], ['Realized / unrealized', usd(TS.realized), `unrealized ${usd(L.unrealized)}`],
+      ['Max drawdown', pct(S.max_dd), `SPY ${pct((st.SPY||{}).max_dd)}`], ['Sharpe (ann.)', num(S.sharpe), `Sortino ${num(S.sortino)} · β ${num(S.beta_spy)}`],
+      ['Win rate', TS.win_rate==null?'–':pct(TS.win_rate,0,false), `${TS.n_closed||0} closed trades`], ['Avg win / loss', `${pct(TS.avg_win,1)} / ${pct(TS.avg_loss,1)}`, `${usd(TS.avg_win_usd)} / ${usd(TS.avg_loss_usd)}`]];
+    const t = $('<div class="tiles"></div>'); tiles.forEach(([k,v,n]) => t.append($(`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`))); app.append(t);
+    const names = Object.keys(L.curve);
+    app.append(card('Portfolio value vs benchmarks ($100k start, same dates)', legend(names), lineChart(names.map(n=>({name:n,color:COLORS[n],pts:L.curve[n]})))));
+    app.append(card('Strategy drawdown from peak', lineChart([{name:'Drawdown',color:'var(--dd)',pts:L.drawdown}], {height:160, fmt:v=>pct(v,1,false), area:true})));
+    const per = card('Returns by period'); const tabs = $('<div class="tabs" style="margin-bottom:8px"></div>'); const holder = $('<div></div>');
+    const show = (k) => { holder.innerHTML=''; tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
+      holder.append(table([{h:'Period',k:'period',l:1}, ...names.map(n=>({h:n, f:r=>pct(r[n]), c:r=>cls(r[n])}))], [...(L[k]||[])].reverse())); };
+    ['daily','weekly','monthly'].forEach(k => { const b=$(`<button data-k="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`); b.onclick=()=>show(k); tabs.append(b); });
+    per.append(tabs); per.append(holder); show('monthly'); app.append(per);
+    const H = L.holdings || [];
+    app.append(card(`Current holdings (${H.length}) and allocation`, table([
+      {h:'Symbol',k:'symbol',l:1},{h:'Sector',k:'sector',l:1},{h:'Qty',f:r=>num(r.qty,0)},{h:'Avg entry',f:r=>usd(r.avg_entry,2)},{h:'Price',f:r=>usd(r.price,2)},
+      {h:'Value',f:r=>usd(r.value)},{h:'Weight',f:r=>`<div style="display:flex;gap:6px;align-items:center;justify-content:flex-end">${pct(r.weight,1,false)}<div class="bar" style="width:${Math.round(r.weight*300)}px"></div></div>`},
+      {h:'Unrealized',f:r=>`${usd(r.unrealized)} (${pct(r.unrealized_pct,1)})`,c:r=>cls(r.unrealized)},{h:'Stop',f:r=>usd(r.stop,2)},{h:'Since',k:'entry_date'},{h:'Why bought',k:'entry_reason',reason:1}], H)));
+  }
+  const T = L.trades || [];
+  app.append(card(`Complete trade history (${T.length} fills) — every trade with the reason it was executed`, table([
+    {h:'Date',f:r=>esc((r.time||'').slice(0,16).replace('T',' ')),l:1},{h:'Symbol',k:'symbol',l:1},{h:'Side',k:'side',l:1},{h:'Qty',f:r=>num(r.qty,0)},
+    {h:'Price',f:r=>usd(+r.price,2)},{h:'Notional',f:r=>usd(+r.notional)},{h:'Realized P&L',f:r=>r.realized_pnl===''?'':usd(+r.realized_pnl),c:r=>cls(+r.realized_pnl)},
+    {h:'Reason',k:'reason',reason:1}], T, {scroll:true})));
+  const D = L.last_decision;
+  if (D) {
+    const grid = $('<div class="grid2"></div>');
+    grid.append(card(`Latest decision · ${D.session} (data through ${D.data_through})`, $(`<p class="sub">Regime <b>${esc(D.regime)}</b> — ${esc(D.regime_detail)}. Exposure cap ${pct(D.exposure_cap,0,false)}. ${D.universe_ranked} stocks ranked. Weekly review: ${D.weekly_review?'yes':'no'} · Monthly rebalance: ${D.monthly_rebalance?'yes':'no'}</p>`),
+      table([{h:'Symbol',k:'symbol',l:1},{h:'Side',k:'side',l:1},{h:'Qty',k:'qty'},{h:'Status',k:'status',l:1},{h:'Reason / check',f:r=>esc(r.reason)+(r.status!=='SUBMITTED'?' — '+esc(r.check||r.error):''),reason:1}], D.orders||[]),
+      $('<h3>Watchlist reassessment (Nov-2026 ChatGPT names)</h3>'),
+      table([{h:'Symbol',k:'s',l:1},{h:'Rank',f:r=>r.rank??'–'},{h:'Eligible',f:r=>r.eligible?'yes':'no',l:1},{h:'Detail',k:'detail',reason:1}], Object.entries(D.watchlist||{}).map(([s,v])=>({s,...v})))));
+    grid.append(card('Top-ranked momentum stocks', table([{h:'#',f:(r)=>((D.top_ranked||[]).indexOf(r)+1)},{h:'Symbol',k:'symbol',l:1},{h:'Sector',k:'sector',l:1},{h:'Score',f:r=>num(r.score)},
+      {h:'12-1m',f:r=>pct(r.r252_21,0)},{h:'6m',f:r=>pct(r.r126,0)},{h:'3m',f:r=>pct(r.r63,0)},{h:'vs SPY 6m',f:r=>pct(r.rs126,0)},{h:'% of 52w hi',f:r=>pct(r.near_high,0,false)}], D.top_ranked||[], {scroll:true})));
+    app.append(grid);
+  }
+  const BT = DATA.backtest;
+  if (BT) {
+    const c = card('Backtest & validation (frozen before the live test)');
+    c.append($(`<p class="sub">${esc(BT.note||'')}</p>`));
+    if (BT.curve) { const nm = Object.keys(BT.curve); const cols = {Strategy:'var(--series-1)', SPY:'var(--series-2)', 'Equal-weight universe':'var(--series-3)'};
+      c.append($(`<div class="legend">${nm.map(n=>`<span><i class="sw" style="background:${cols[n]}"></i>${n}</span>`).join('')}</div>`));
+      c.append(lineChart(nm.map(n=>({name:n,color:cols[n],pts:BT.curve[n]})), {log:true, height:300})); }
+    if (BT.periods) c.append(table([{h:'Period',k:'period',l:1},{h:'Dates',k:'dates',l:1},{h:'CAGR',f:r=>pct(r.cagr)},{h:'SPY CAGR',f:r=>pct(r.bench_cagr)},{h:'Excess',f:r=>pct(r.excess_cagr),c:r=>cls(r.excess_cagr)},
+      {h:'Max DD',f:r=>pct(r.max_dd)},{h:'Sharpe',f:r=>num(r.sharpe)},{h:'6m windows beating SPY',f:r=>pct(r.pct_6m_windows_beating,0,false)}], BT.periods));
+    if (BT.variants) { c.append($('<h3>Variants compared (training period selects, validation confirms)</h3>'));
+      c.append(table([{h:'Variant',k:'name',l:1},{h:'Train CAGR',f:r=>pct(r.train_cagr)},{h:'Train Sharpe',f:r=>num(r.train_sharpe)},{h:'Train MaxDD',f:r=>pct(r.train_max_dd)},{h:'Valid CAGR',f:r=>pct(r.valid_cagr)},{h:'Valid Sharpe',f:r=>num(r.valid_sharpe)},{h:'Valid MaxDD',f:r=>pct(r.valid_max_dd)}], BT.variants, {scroll:true})); }
+    app.append(c);
+  }
+  const ops = $('<div class="grid2"></div>');
+  ops.append(card('Run log (most recent first)', table([{h:'Time (UTC)',f:r=>esc(r.time.slice(0,16).replace('T',' ')),l:1},{h:'Mode',k:'mode',l:1},{h:'Status',f:r=>`<span class="${r.status==='ok'?'pos':'neg'}">${esc(r.status)}</span>`,l:1},{h:'Message',k:'message',reason:1}], runs, {scroll:true})));
+  ops.append(card('Alerts', table([{h:'Time (UTC)',f:r=>esc(r.time.slice(0,16).replace('T',' ')),l:1},{h:'Level',k:'level',l:1},{h:'Alert',f:r=>`<b>${esc(r.title)}</b> — ${esc(r.message)}`,reason:1}], L.alerts||[], {scroll:true})));
+  app.append(ops);
+  app.append($(`<section class="card kill"><h2>Kill switch</h2><p class="sub">In GitHub: <b>Settings → Secrets and variables → Actions → Variables → TRADING_MODE</b>. Set to <code>paused</code> (no new orders; protective stops stay), <code>liquidate</code> (sell everything), or <code>active</code>. To stop everything immediately, disable the <b>trade</b> workflow under the Actions tab. Generated ${esc(L.generated||'')}.</p></section>`));
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Unattended paper trading. Runs on GitHub's servers, so your PC can be off.
+# Every invocation is idempotent: decisions are made once per session; extra runs only reconcile/maintain stops.
+name: trade
+on:
+  schedule:
+    # Pre-open decision attempts (market-on-open orders). 12:20/13:05 UTC = 7:20/8:05 ET in winter, 8:20/9:05 ET in summer.
+    - cron: "20 12 * * 1-5"
+    - cron: "5 13 * * 1-5"
+    # After the open: confirm fills, place/raise protective stops; fallback decision if the pre-open runs were missed.
+    - cron: "50 14 * * 1-5"
+    - cron: "30 17 * * 1-5"
+    # After the close: equity snapshot, benchmarks, dashboard (21:20 UTC = 4:20pm ET winter / 5:20pm ET summer).
+    - cron: "20 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run | eod"
+        default: run
+
+concurrency:
+  group: trading-engine          # never two engine runs at once
+  cancel-in-progress: false
+
+permissions:
+  contents: write                # commit state/ and docs/ back to the repo
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      TRADING_MODE: ${{ vars.TRADING_MODE || 'active' }}
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Choose mode
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "20 21 * * 1-5" ]; then echo "mode=eod" >> $GITHUB_OUTPUT;
+          else echo "mode=run" >> $GITHUB_OUTPUT; fi
+      - name: Run engine
+        id: run
+        run: python -m mtrader.engine ${{ steps.m.outputs.mode }}
+      - name: Rebuild dashboard
+        if: always()
+        run: python -m mtrader.report || true
+      - name: Commit state (audit trail)
+        if: always()
+        run: |
+          git config user.name "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          git add state docs
+          git diff --cached --quiet || git commit -m "engine ${{ steps.m.outputs.mode }} $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done

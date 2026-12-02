@@ -1,0 +1,19 @@
+# Fails (=> GitHub e-mails you) if the engine has not completed a successful run for ~30h on a weekday.
+name: watchdog
+on:
+  schedule:
+    - cron: "0 23 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m mtrader.engine watchdog

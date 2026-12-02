@@ -1,0 +1,35 @@
+loaded 1505 symbols x 5764 days in 12s
+baseline (proposal as given)               train CAGR -0.6% SR 0.06 DD -50% | valid CAGR +11.0% SR 0.63 DD -22%  (20s)
+stop: 3xATR fixed                          train CAGR -0.1% SR 0.08 DD -46% | valid CAGR +11.4% SR 0.63 DD -22%  (20s)
+stop: 3xATR trailing                       train CAGR -3.7% SR -0.14 DD -51% | valid CAGR +17.4% SR 0.97 DD -21%  (20s)
+stop: 15% trailing                         train CAGR +0.7% SR 0.13 DD -41% | valid CAGR +16.7% SR 0.92 DD -21%  (18s)
+stop: 20% trailing                         train CAGR +0.3% SR 0.11 DD -45% | valid CAGR +14.1% SR 0.76 DD -25%  (18s)
+entry: no breakout rule                    train CAGR -2.8% SR -0.02 DD -58% | valid CAGR +13.4% SR 0.65 DD -31%  (18s)
+entry: always require 5d breakout          train CAGR -2.5% SR -0.04 DD -51% | valid CAGR +15.2% SR 0.81 DD -20%  (19s)
+entry: no extension filter                 train CAGR -0.3% SR 0.07 DD -49% | valid CAGR +11.0% SR 0.63 DD -22%  (19s)
+rank: volatility-adjusted momentum         train CAGR -0.5% SR 0.04 DD -39% | valid CAGR +8.1% SR 0.61 DD -17%  (18s)
+rank: no volume factor                     train CAGR -0.3% SR 0.08 DD -50% | valid CAGR +11.0% SR 0.63 DD -25%  (17s)
+rank: pure 12-1 + 6m                       train CAGR +0.2% SR 0.11 DD -45% | valid CAGR +11.6% SR 0.63 DD -22%  (18s)
+exit: looser rank exit (top 50%)           train CAGR -0.2% SR 0.08 DD -49% | valid CAGR +9.7% SR 0.57 DD -22%  (17s)
+exit: no rank exit                         train CAGR -1.5% SR 0.01 DD -51% | valid CAGR +8.9% SR 0.53 DD -22%  (17s)
+exit: 50d trend exit after 3 closes        train CAGR -0.7% SR 0.06 DD -48% | valid CAGR +11.5% SR 0.64 DD -21%  (18s)
+regime: 30% cap when weak                  train CAGR +2.9% SR 0.25 DD -33% | valid CAGR +10.3% SR 0.61 DD -20%  (17s)
+regime: SPY>200d AND 50d>200d              train CAGR -0.3% SR 0.08 DD -49% | valid CAGR +9.9% SR 0.58 DD -22%  (25s)
+regime: none (always 100%)                 train CAGR -1.7% SR 0.01 DD -57% | valid CAGR +5.4% SR 0.37 DD -28%  (15s)
+size: 1% risk-based                        train CAGR -0.6% SR 0.06 DD -50% | valid CAGR +11.0% SR 0.63 DD -22%  (19s)
+size: inverse volatility                   train CAGR +0.5% SR 0.10 DD -42% | valid CAGR +7.1% SR 0.56 DD -16%  (18s)
+portfolio: 10 names, top 10%               train CAGR +0.2% SR 0.11 DD -47% | valid CAGR +12.7% SR 0.67 DD -24%  (19s)
+portfolio: 10 names x 10% (fully invested) train CAGR +0.6% SR 0.13 DD -46% | valid CAGR +9.5% SR 0.54 DD -25%  (20s)
+portfolio: 12 names x 8.3%                 train CAGR +0.3% SR 0.11 DD -40% | valid CAGR +10.9% SR 0.61 DD -23%  (21s)
+cost stress: 25 bps slippage               train CAGR -2.1% SR -0.02 DD -54% | valid CAGR +9.4% SR 0.55 DD -23%  (19s)
+R2: wide exits, 8 names, regime 30%        train CAGR +1.2% SR 0.16 DD -40% | valid CAGR +21.0% SR 0.89 DD -26%  (15s)
+R2: wide exits, 10 names, regime 30%       train CAGR +0.4% SR 0.14 DD -41% | valid CAGR +28.5% SR 1.06 DD -28%  (15s)
+R2: wide exits, 10 names, regime 30%, 15% stop train CAGR +0.1% SR 0.12 DD -44% | valid CAGR +31.1% SR 1.16 DD -27%  (15s)
+R2: wide exits, 10 names, regime 30%, 10d trend exit train CAGR +1.8% SR 0.19 DD -47% | valid CAGR +21.9% SR 0.89 DD -26%  (19s)
+R2: wide exits, 10 names, regime 0% when weak train CAGR +1.7% SR 0.19 DD -38% | valid CAGR +31.2% SR 1.16 DD -23%  (15s)
+CHOSEN: R2: wide exits, 10 names, regime 0% when weak
+Training {'total_return': np.float64(0.188), 'cagr': np.float64(0.017), 'vol': np.float64(0.224), 'sharpe': np.float64(0.189), 'sortino': np.float64(0.225), 'max_dd': np.float64(-0.381), 'calmar': np.float64(0.046), 'win_rate': 0.379, 'avg_win': np.float64(0.191), 'avg_loss': np.float64(-0.099), 'profit_factor': np.float64(1.103), 'bench_total': np.float64(0.976), 'bench_cagr': np.float64(0.071), 'excess_cagr': np.float64(-0.053), 'beta': np.float64(0.443), 'pct_6m_windows_beating': 0.442, 'median_6m_excess': -0.016, 'avg_exposure': 0.724, 'ew_cagr': np.float64(0.109)}
+Validation {'total_return': np.float64(2.871), 'cagr': np.float64(0.312), 'vol': np.float64(0.265), 'sharpe': np.float64(1.158), 'sortino': np.float64(1.412), 'max_dd': np.float64(-0.227), 'calmar': np.float64(1.373), 'win_rate': 0.507, 'avg_win': np.float64(0.459), 'avg_loss': np.float64(-0.111), 'profit_factor': np.float64(3.176), 'bench_total': np.float64(1.049), 'bench_cagr': np.float64(0.155), 'excess_cagr': np.float64(0.157), 'beta': np.float64(0.498), 'pct_6m_windows_beating': 0.688, 'median_6m_excess': 0.046, 'avg_exposure': 0.818, 'ew_cagr': np.float64(0.173)}
+Out-of-sample test {'total_return': np.float64(0.252), 'cagr': np.float64(0.039), 'vol': np.float64(0.379), 'sharpe': np.float64(0.291), 'sortino': np.float64(0.37), 'max_dd': np.float64(-0.415), 'calmar': np.float64(0.094), 'win_rate': 0.369, 'avg_win': np.float64(0.361), 'avg_loss': np.float64(-0.138), 'profit_factor': np.float64(1.136), 'bench_total': np.float64(1.146), 'bench_cagr': np.float64(0.138), 'excess_cagr': np.float64(-0.099), 'beta': np.float64(0.913), 'pct_6m_windows_beating': 0.445, 'median_6m_excess': -0.026, 'avg_exposure': 0.769, 'ew_cagr': np.float64(0.131)}
+Full 2006-latest {'total_return': np.float64(5.61), 'cagr': np.float64(0.095), 'vol': np.float64(0.283), 'sharpe': np.float64(0.462), 'sortino': np.float64(0.556), 'max_dd': np.float64(-0.417), 'calmar': np.float64(0.226), 'win_rate': 0.405, 'avg_win': np.float64(0.305), 'avg_loss': np.float64(-0.11), 'profit_factor': np.float64(1.468), 'bench_total': np.float64(7.445), 'bench_cagr': np.float64(0.107), 'excess_cagr': np.float64(-0.013), 'beta': np.float64(0.556), 'pct_6m_windows_beating': 0.498, 'median_6m_excess': -0.001, 'avg_exposure': 0.76, 'ew_cagr': np.float64(0.128)}
+done in 575s
