@@ -1,1 +1,2 @@
 {"time": "2026-12-03T15:08:39+00:00", "mode": "run", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n", "trading_mode": "active"}
+{"time": "2026-12-03T15:48:33+00:00", "mode": "run", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n", "trading_mode": "active"}
