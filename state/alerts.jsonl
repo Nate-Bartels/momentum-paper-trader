@@ -2,3 +2,4 @@
 {"time": "2026-12-03T15:48:33+00:00", "level": "error", "title": "Engine error in 'run' run", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n"}
 {"time": "2026-12-03T16:56:53+00:00", "level": "error", "title": "Engine error in 'run' run", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n"}
 {"time": "2026-12-03T19:01:03+00:00", "level": "error", "title": "Engine error in 'run' run", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n"}
+{"time": "2026-12-03T21:02:36+00:00", "level": "error", "title": "Engine error in 'eod' run", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 403: {\"message\":\"subscription does not permit querying recent SIP data\"}\n"}
