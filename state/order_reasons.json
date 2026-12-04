@@ -38,5 +38,35 @@
   "mt-20261204-ANF-buy": {
     "reason": "entry: rank #13 (1.0%), score 1.60; 12-1m +57%, 6m +129% (vs SPY +131%), 3m +24%; above 50/200d MA; 93% of 52w high",
     "atr14": 10.78112142857143
+  },
+  "mt-stop-ANF-202612041402": {
+    "reason": "stop-loss: protective stop at 137.55"
+  },
+  "mt-stop-CBRL-202612041402": {
+    "reason": "stop-loss: protective stop at 57.12"
+  },
+  "mt-stop-GKOS-202612041402": {
+    "reason": "stop-loss: protective stop at 199.92"
+  },
+  "mt-stop-HNGE-202612041402": {
+    "reason": "stop-loss: protective stop at 90.64"
+  },
+  "mt-stop-MRNA-202612041402": {
+    "reason": "stop-loss: protective stop at 191.70"
+  },
+  "mt-stop-OKTA-202612041402": {
+    "reason": "stop-loss: protective stop at 174.95"
+  },
+  "mt-stop-PANW-202612041402": {
+    "reason": "stop-loss: protective stop at 348.73"
+  },
+  "mt-stop-QLYS-202612041402": {
+    "reason": "stop-loss: protective stop at 181.53"
+  },
+  "mt-stop-SN-202612041402": {
+    "reason": "stop-loss: protective stop at 197.18"
+  },
+  "mt-stop-XNCR-202612041402": {
+    "reason": "stop-loss: protective stop at 31.11"
   }
 }
