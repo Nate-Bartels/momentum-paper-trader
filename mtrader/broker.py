@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import time
 from typing import Any
 
@@ -116,19 +117,32 @@ class AlpacaPaper:
     # ------------------------------------------------------------------ market data
     def daily_bars(self, symbols: list[str], start: str, end: str, feed: str = "sip") -> pd.DataFrame:
         """Split+dividend adjusted daily bars as a long frame (symbol, date, o, h, l, c, v)."""
+        # Our lists write share classes as BF-B; Alpaca wants BF.B. Results are mapped back.
+        back = {s.replace("-", "."): s for s in symbols}
+        wanted = list(back)
         rows = []
-        for k in range(0, len(symbols), 200):
-            chunk = symbols[k:k + 200]
+        for k in range(0, len(wanted), 200):
+            chunk = wanted[k:k + 200]
             token = None
-            while True:
+            while chunk:
                 params = {"symbols": ",".join(chunk), "timeframe": "1Day", "start": start, "end": end,
                           "adjustment": "all", "feed": feed, "limit": 10000}
                 if token:
                     params["page_token"] = token
-                js = self._req("GET", DATA_URL + "/v2/stocks/bars", params=params)
+                try:
+                    js = self._req("GET", DATA_URL + "/v2/stocks/bars", params=params)
+                except BrokerError as e:
+                    # One unknown ticker rejects the whole batch: drop only that ticker and retry.
+                    # (validate_data still stops trading if too many stocks, or any holding, are missing.)
+                    bad = re.search(r"invalid symbol: ([A-Za-z0-9.\-/]+)", str(e))
+                    if not bad or bad.group(1) not in chunk:
+                        raise
+                    log.warning("Alpaca does not know %s; skipping it", bad.group(1))
+                    chunk = [s for s in chunk if s != bad.group(1)]
+                    continue
                 for sym, bars in (js.get("bars") or {}).items():
                     for b in bars:
-                        rows.append((sym, b["t"][:10], b["o"], b["h"], b["l"], b["c"], b["v"]))
+                        rows.append((back.get(sym, sym), b["t"][:10], b["o"], b["h"], b["l"], b["c"], b["v"]))
                 token = js.get("next_page_token")
                 if not token:
                     break

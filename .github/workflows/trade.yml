@@ -4,6 +4,9 @@ name: trade
 on:
   schedule:
     # Pre-open decision attempts (market-on-open orders). 12:20/13:05 UTC = 7:20/8:05 ET in winter, 8:20/9:05 ET in summer.
+    # GitHub was seen starting jobs almost 3 hours late, so try several times well before the 9:28 ET cutoff.
+    - cron: "17 8 * * 1-5"
+    - cron: "17 10 * * 1-5"
     - cron: "20 12 * * 1-5"
     - cron: "5 13 * * 1-5"
     # After the open: confirm fills, place/raise protective stops; fallback decision if the pre-open runs were missed.
@@ -11,6 +14,7 @@ on:
     - cron: "30 17 * * 1-5"
     # After the close: equity snapshot, benchmarks, dashboard (21:20 UTC = 4:20pm ET winter / 5:20pm ET summer).
     - cron: "20 21 * * 1-5"
+    - cron: "40 22 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -45,7 +49,7 @@ jobs:
         id: m
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT;
-          elif [ "${{ github.event.schedule }}" = "20 21 * * 1-5" ]; then echo "mode=eod" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "20 21 * * 1-5" ] || [ "${{ github.event.schedule }}" = "40 22 * * 1-5" ]; then echo "mode=eod" >> $GITHUB_OUTPUT;
           else echo "mode=run" >> $GITHUB_OUTPUT; fi
       - name: Run engine
         id: run

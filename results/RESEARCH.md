@@ -33,3 +33,8 @@ What the research says:
 * Higher costs matter: at 25 bps slippage, CAGR falls by about 1.5–2 points a year.
 * Earnings momentum was not tested because no free point-in-time fundamentals source was available. The
   universe is survivorship-biased, which flatters all stock-level results, including the equal-weight control.
+
+**Correction (2026-12-03):** the 2021–2026 period was viewed several times during development (a partial-data
+smoke test, round 1, the baseline and round 2), so it is not a clean out-of-sample test. The regime-filter
+effect, measured afterwards on the frozen rules (worst drop within the year, with vs without the filter):
+2008 −3.5% vs −63.0%; 2022 −18.8% vs −26.5%.

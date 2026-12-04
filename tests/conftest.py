@@ -76,7 +76,7 @@ class FakeBroker:
 
     def daily_bars(self, symbols, start, end, feed="sip"):
         b = self.bars
-        return b[b.symbol.isin(symbols) & (b.date >= pd.Timestamp(start)) & (b.date <= pd.Timestamp(end))]
+        return b[b.symbol.isin(symbols) & (b.date >= pd.Timestamp(start)) & (b.date <= pd.Timestamp(str(end)[:10]))]
 
     def fill_all(self, price_of):
         """Simulate the open: fill every working market order."""

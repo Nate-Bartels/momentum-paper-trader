@@ -45,9 +45,9 @@ so weekends, holidays and half-days are handled automatically):
 
 | UTC cron | What happens |
 |---|---|
-| 12:20, 13:05 | **Decision run** (before the open). The engine loads the previous session's *completed* daily bars, checks they are fresh and complete, then computes exits, regime trims, monthly trims and (on the first session of each week) new entries. It places **market-on-open** orders. Signals from day *t*'s close are executed at day *t+1*'s open, exactly as in the backtest. |
+| 08:17, 10:17, 12:20, 13:05 | **Decision run** (before the open). The engine loads the previous session's *completed* daily bars, checks they are fresh and complete, then computes exits, regime trims, monthly trims and (on the first session of each week) new entries. It places **market-on-open** orders. Signals from day *t*'s close are executed at day *t+1*'s open, exactly as in the backtest. |
 | 14:50, 17:30 | Reconciles fills, logs each one with its reason, and places or raises a **GTC stop order** on every position. If both pre-open runs were missed, the decision is made now with regular market orders. After 15:30 ET it waits for the next session. |
-| 21:20 | **End of day.** Records an equity snapshot and dividend-adjusted SPY/MTUM benchmarks, then rebuilds the dashboard. |
+| 21:20, 22:40 | **End of day.** Records an equity snapshot and dividend-adjusted SPY/MTUM benchmarks, then rebuilds the dashboard. |
 | 23:00 | **Watchdog.** Fails, which makes GitHub e-mail you, if no successful run has happened in about 30 hours. |
 
 Every run is idempotent. Decisions are made at most once per session, and client order IDs are deterministic,
@@ -89,8 +89,8 @@ positions in the meantime.
 ## Strategy and research
 
 The full results are in `results/` and on the dashboard. Selection protocol: variants were compared on
-**2006–2015 (training)**, confirmed on **2016–2020 (validation)**, and the chosen variant was run **once**
-on **2021–Nov 2026 (out-of-sample)**. The parameters are frozen in `config/strategy.toml`. Every trade
+**2006–2015 (training)**, confirmed on **2016–2020 (validation)**, and the chosen variant was then run
+on **2021–Nov 2026** (not a clean out-of-sample test: see the correction in results/RESEARCH.md). The parameters are frozen in `config/strategy.toml`. Every trade
 records the strategy fingerprint it was made under, and `CHANGES.md` logs any change made during the test.
 
 **Known limitations:** the universe is today's S&P 1500, which creates survivorship bias. To account for this,

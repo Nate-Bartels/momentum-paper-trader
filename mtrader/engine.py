@@ -226,8 +226,11 @@ class Engine:
         snap = strategy.snapshot(ind, i)
         ranks = strategy.rank_universe(snap, p)
         state, cap, why_regime = strategy.regime(ind, i, p)
-        week_start = today.isocalendar()[1] != prev_session.isocalendar()[1] or not self.meta.get("first_review_done")
-        month_start = today.month != prev_session.month
+        # compared with the last decision that SUCCEEDED, so a failed Monday only delays the weekly review
+        last_dec = self.meta.get("last_decision_session")
+        last_dec = date.fromisoformat(last_dec) if last_dec else None
+        week_start = last_dec is None or today.isocalendar()[:2] != last_dec.isocalendar()[:2]
+        month_start = last_dec is not None and (today.year, today.month) != (last_dec.year, last_dec.month)
         equity, cash = float(acct["equity"]), float(acct["cash"])
         last = ind["close"].iloc[i]
         vals = {s: pos.qty * float(last.get(s, pos.entry_price)) for s, pos in self.pos.items()}
@@ -371,7 +374,11 @@ class Engine:
         today = self.now.date()
         if today not in self.sessions(today, today):
             return "no session today"
-        bars = self.b.daily_bars(BENCH, (today - timedelta(days=7)).isoformat(), today.isoformat())
+        if self.b.clock()["is_open"] or self.now.time() < datetime.strptime("13:00", "%H:%M").time():
+            return "market has not closed yet; no end-of-day snapshot taken"
+        # the free data plan refuses anything from the last 15 minutes
+        end = (self.now - timedelta(minutes=20)).isoformat(timespec="seconds")
+        bars = self.b.daily_bars(BENCH, (today - timedelta(days=7)).isoformat(), end)
         bm = {s: float(g.sort_values("date").iloc[-1]["close"]) for s, g in bars.groupby("symbol")
               if g["date"].max().date() == today}
         positions = self.b.positions()
@@ -383,7 +390,7 @@ class Engine:
         if self.meta.get("baseline_session"):
             # total-return (dividend-adjusted) benchmark series, re-fetched in full each day so that
             # dividends paid during the test are reflected consistently from the baseline onwards
-            bb = self.b.daily_bars(BENCH, self.meta["baseline_session"], today.isoformat())
+            bb = self.b.daily_bars(BENCH, self.meta["baseline_session"], end)
             wide = bb.pivot(index="date", columns="symbol", values="close").sort_index()
             wide.index = wide.index.date
             wide.to_csv(storage.STATE / "benchmarks.csv", index_label="date")
@@ -394,7 +401,7 @@ def watchdog(max_hours: float = 30.0) -> str:
     runs = storage.read_jsonl("runs.jsonl")
     ok = [r for r in runs if r["status"] == "ok"]
     if not ok:
-        return "no successful runs yet"
+        raise SystemExit("STALE: the engine has never completed a successful run")
     last = datetime.fromisoformat(ok[-1]["time"])
     age = (datetime.now(last.tzinfo) - last).total_seconds() / 3600
     if age > max_hours and datetime.now(ET).weekday() < 5:
@@ -424,6 +431,8 @@ def main(argv=None) -> int:
         raise
     except Exception as e:
         tb = traceback.format_exc(limit=5)
+        if eng is not None and not eng.meta.get("last_decision_session"):
+            (storage.STATE / "meta.json").unlink(missing_ok=True)  # never traded: six months not started
         storage.append_jsonl("runs.jsonl", {"time": storage.now_iso(), "mode": mode, "status": "error",
                                             "message": f"{type(e).__name__}: {e}", "trading_mode": trading_mode()})
         alerts.alert(f"Engine error in '{mode}' run", f"{type(e).__name__}: {e}", "error")
