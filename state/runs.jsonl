@@ -4,3 +4,4 @@
 {"time": "2026-12-03T19:01:03+00:00", "mode": "run", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 400: {\"message\":\"invalid symbol: BF-B\"}\n", "trading_mode": "active"}
 {"time": "2026-12-03T21:02:36+00:00", "mode": "eod", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 403: {\"message\":\"subscription does not permit querying recent SIP data\"}\n", "trading_mode": "active"}
 {"time": "2026-12-04T10:41:47+00:00", "mode": "eod", "status": "ok", "message": "market has not closed yet; no end-of-day snapshot taken", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-04T17:02:08+00:00", "mode": "run", "status": "ok", "message": "decided on data through 2026-12-03: regime strong (cap 100%); 0 exits, 0 trims, 10 entries; 10 orders submitted (day)", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}

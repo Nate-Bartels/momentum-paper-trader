@@ -1,1 +1,102 @@
-{}
+{
+  "ANF": {
+    "symbol": "ANF",
+    "qty": 0,
+    "entry_price": 178.06,
+    "entry_date": "2026-12-04",
+    "stop": 133.54500000000002,
+    "highest_close": 178.06,
+    "sector": "Consumer Discretionary",
+    "entry_reason": "entry: rank #13 (1.0%), score 1.60; 12-1m +57%, 6m +129% (vs SPY +131%), 3m +24%; above 50/200d MA; 93% of 52w high"
+  },
+  "CBRL": {
+    "symbol": "CBRL",
+    "qty": 0,
+    "entry_price": 72.26,
+    "entry_date": "2026-12-04",
+    "stop": 54.19500000000001,
+    "highest_close": 72.26,
+    "sector": "Consumer Discretionary",
+    "entry_reason": "entry: rank #2 (0.2%), score 2.15; 12-1m +144%, 6m +121% (vs SPY +123%), 3m +34%; above 50/200d MA; 94% of 52w high"
+  },
+  "GKOS": {
+    "symbol": "GKOS",
+    "qty": 0,
+    "entry_price": 263.79,
+    "entry_date": "2026-12-04",
+    "stop": 197.84250000000003,
+    "highest_close": 263.79,
+    "sector": "Health Care",
+    "entry_reason": "entry: rank #6 (0.5%), score 1.98; 12-1m +120%, 6m +117% (vs SPY +119%), 3m +46%; above 50/200d MA; 99% of 52w high"
+  },
+  "HNGE": {
+    "symbol": "HNGE",
+    "qty": 0,
+    "entry_price": 117.14,
+    "entry_date": "2026-12-04",
+    "stop": 87.855,
+    "highest_close": 117.14,
+    "sector": "Health Care",
+    "entry_reason": "entry: rank #5 (0.4%), score 2.02; 12-1m +151%, 6m +86% (vs SPY +88%), 3m +29%; above 50/200d MA; 95% of 52w high"
+  },
+  "MRNA": {
+    "symbol": "MRNA",
+    "qty": 0,
+    "entry_price": 245.96,
+    "entry_date": "2026-12-04",
+    "stop": 184.47,
+    "highest_close": 245.96,
+    "sector": "Health Care",
+    "entry_reason": "entry: rank #3 (0.2%), score 2.15; 12-1m +849%, 6m +377% (vs SPY +379%), 3m +65%; above 50/200d MA; 91% of 52w high"
+  },
+  "OKTA": {
+    "symbol": "OKTA",
+    "qty": 0,
+    "entry_price": 232.17,
+    "entry_date": "2026-12-04",
+    "stop": 174.1275,
+    "highest_close": 232.17,
+    "sector": "Information Technology",
+    "entry_reason": "entry: rank #4 (0.3%), score 2.11; 12-1m +132%, 6m +88% (vs SPY +90%), 3m +36%; above 50/200d MA; 100% of 52w high"
+  },
+  "PANW": {
+    "symbol": "PANW",
+    "qty": 0,
+    "entry_price": 461.91,
+    "entry_date": "2026-12-04",
+    "stop": 346.4325,
+    "highest_close": 461.91,
+    "sector": "Information Technology",
+    "entry_reason": "entry: rank #9 (0.7%), score 1.80; 12-1m +84%, 6m +65% (vs SPY +67%), 3m +39%; above 50/200d MA; 100% of 52w high"
+  },
+  "QLYS": {
+    "symbol": "QLYS",
+    "qty": 0,
+    "entry_price": 243.7,
+    "entry_date": "2026-12-04",
+    "stop": 182.77499999999998,
+    "highest_close": 243.7,
+    "sector": "Information Technology",
+    "entry_reason": "entry: rank #11 (0.9%), score 1.73; 12-1m +44%, 6m +119% (vs SPY +120%), 3m +40%; above 50/200d MA; 100% of 52w high"
+  },
+  "SN": {
+    "symbol": "SN",
+    "qty": 0,
+    "entry_price": 257.99,
+    "entry_date": "2026-12-04",
+    "stop": 193.4925,
+    "highest_close": 257.99,
+    "sector": "Consumer Discretionary",
+    "entry_reason": "entry: rank #1 (0.1%), score 2.34; 12-1m +108%, 6m +109% (vs SPY +111%), 3m +47%; above 50/200d MA; 100% of 52w high"
+  },
+  "XNCR": {
+    "symbol": "XNCR",
+    "qty": 0,
+    "entry_price": 40.94,
+    "entry_date": "2026-12-04",
+    "stop": 30.705,
+    "highest_close": 40.94,
+    "sector": "Health Care",
+    "entry_reason": "entry: rank #7 (0.5%), score 1.92; 12-1m +92%, 6m +241% (vs SPY +243%), 3m +54%; above 50/200d MA; 95% of 52w high"
+  }
+}
