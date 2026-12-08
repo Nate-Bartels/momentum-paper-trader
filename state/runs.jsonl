@@ -14,3 +14,4 @@
 {"time": "2026-12-05T03:49:26+00:00", "mode": "eod", "status": "ok", "message": "equity 99,290.69, 10 positions", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-07T21:55:39+00:00", "mode": "run", "status": "ok", "message": "too late in the session to trade safely; will decide next session", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-07T23:49:46+00:00", "mode": "run", "status": "ok", "message": "too late in the session to trade safely; will decide next session", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-08T02:16:26+00:00", "mode": "run", "status": "ok", "message": "too late in the session to trade safely; will decide next session", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
