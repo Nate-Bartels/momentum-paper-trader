@@ -68,5 +68,35 @@
   },
   "mt-stop-XNCR-202612041402": {
     "reason": "stop-loss: protective stop at 31.11"
+  },
+  "mt-20261208-QLYS-sell": {
+    "reason": "regime: market weak, exposure 99% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-OKTA-sell": {
+    "reason": "regime: market weak, exposure 89% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-PANW-sell": {
+    "reason": "regime: market weak, exposure 80% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-ANF-sell": {
+    "reason": "regime: market weak, exposure 71% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-GKOS-sell": {
+    "reason": "regime: market weak, exposure 61% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-XNCR-sell": {
+    "reason": "regime: market weak, exposure 50% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-HNGE-sell": {
+    "reason": "regime: market weak, exposure 41% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-MRNA-sell": {
+    "reason": "regime: market weak, exposure 31% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-CBRL-sell": {
+    "reason": "regime: market weak, exposure 20% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261208-SN-sell": {
+    "reason": "regime: market weak, exposure 10% > cap 0%; sold weakest-ranked"
   }
 }

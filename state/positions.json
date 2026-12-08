@@ -25,7 +25,7 @@
     "entry_price": 266.56,
     "entry_date": "2026-12-04",
     "stop": 199.92000000000002,
-    "highest_close": 266.56,
+    "highest_close": 270.14,
     "sector": "Health Care",
     "entry_reason": "entry: rank #6 (0.5%), score 1.98; 12-1m +120%, 6m +117% (vs SPY +119%), 3m +46%; above 50/200d MA; 99% of 52w high"
   },
@@ -45,7 +45,7 @@
     "entry_price": 255.6,
     "entry_date": "2026-12-04",
     "stop": 191.7,
-    "highest_close": 255.6,
+    "highest_close": 258.39,
     "sector": "Health Care",
     "entry_reason": "entry: rank #3 (0.2%), score 2.15; 12-1m +849%, 6m +377% (vs SPY +379%), 3m +65%; above 50/200d MA; 91% of 52w high"
   },
@@ -85,7 +85,7 @@
     "entry_price": 262.91,
     "entry_date": "2026-12-04",
     "stop": 197.1825,
-    "highest_close": 262.91,
+    "highest_close": 264.23,
     "sector": "Consumer Discretionary",
     "entry_reason": "entry: rank #1 (0.1%), score 2.34; 12-1m +108%, 6m +109% (vs SPY +111%), 3m +47%; above 50/200d MA; 100% of 52w high"
   },
