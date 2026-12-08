@@ -19,3 +19,4 @@
 {"time": "2026-12-08T03:51:08+00:00", "mode": "run", "status": "ok", "message": "too late in the session to trade safely; will decide next session", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-08T05:45:54+00:00", "mode": "run", "status": "ok", "message": "decided on data through 2026-12-07: regime weak (cap 0%); 10 exits, 0 trims, 0 entries; 0 orders submitted (opg)", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-08T07:09:53+00:00", "mode": "eod", "status": "ok", "message": "market has not closed yet; no end-of-day snapshot taken", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-08T07:52:13+00:00", "mode": "eod", "status": "ok", "message": "market has not closed yet; no end-of-day snapshot taken", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
