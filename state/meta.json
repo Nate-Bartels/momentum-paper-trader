@@ -40,7 +40,7 @@
     "commission_per_share": 0.0
   },
   "baseline_session": "2026-12-03",
-  "last_decision_session": "2026-12-08",
+  "last_decision_session": "2026-12-10",
   "regime": "weak",
   "regime_detail": "SPY not above 200d MA for last 2 closes",
   "first_review_done": true
