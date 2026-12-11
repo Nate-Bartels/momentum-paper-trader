@@ -41,3 +41,4 @@
 {"time": "2026-12-11T05:58:13+00:00", "mode": "run", "status": "ok", "message": "decided on data through 2026-12-10: regime weak (cap 0%); 10 exits, 0 trims, 0 entries; 0 orders submitted (opg)", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-11T06:31:53+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-11T07:21:20+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-11T08:39:06+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
