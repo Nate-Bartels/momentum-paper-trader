@@ -52,3 +52,4 @@
 {"time": "2026-12-12T08:55:53+00:00", "mode": "run", "status": "ok", "message": "market closed today (weekend/holiday); reconciled only", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-12T11:15:03+00:00", "mode": "eod", "status": "ok", "message": "no session today", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-12T11:58:27+00:00", "mode": "eod", "status": "ok", "message": "no session today", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-15T05:13:39+00:00", "mode": "run", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 403: {\"message\":\"subscription does not permit querying recent SIP data\"}\n", "trading_mode": "active"}
