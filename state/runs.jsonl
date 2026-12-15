@@ -55,3 +55,4 @@
 {"time": "2026-12-15T05:13:39+00:00", "mode": "run", "status": "error", "message": "BrokerError: GET https://data.alpaca.markets/v2/stocks/bars -> HTTP 403: {\"message\":\"subscription does not permit querying recent SIP data\"}\n", "trading_mode": "active"}
 {"time": "2026-12-15T07:39:13+00:00", "mode": "run", "status": "ok", "message": "decided on data through 2026-12-14: regime weak (cap 0%); 10 exits, 0 trims, 0 entries; 0 orders submitted (opg)", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-15T10:09:10+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-15T10:44:53+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
