@@ -1,5 +1,5 @@
 # Momentum paper-trading report
-_Generated 2026-12-17T15:07:24+00:00_
+_Generated 2026-12-17T16:31:47+00:00_
 
 Experiment: 2026-12-04 -> 2027-06-04  |  strategy `eb20d9bc7cb6`
 
@@ -14,4 +14,4 @@ Experiment: 2026-12-04 -> 2027-06-04  |  strategy `eb20d9bc7cb6`
 |---|---:|---:|---:|
 | 2026-12 | -6.83% | -5.82% | -4.94% |
 
-Closed trades: 0, win rate: None, realized P&L: 0.0
+Closed trades: 10, win rate: 0.3, realized P&L: -4383.64
