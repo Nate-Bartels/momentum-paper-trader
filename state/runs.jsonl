@@ -108,3 +108,4 @@
 {"time": "2026-12-22T22:19:28+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-23T01:28:34+00:00", "mode": "eod", "status": "ok", "message": "equity 95,614.38, 0 positions", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-23T02:53:52+00:00", "mode": "eod", "status": "ok", "message": "equity 95,614.38, 0 positions", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-23T15:49:11+00:00", "mode": "run", "status": "ok", "message": "decided on data through 2026-12-22: regime weak (cap 0%); 0 exits, 0 trims, 0 entries; 0 orders submitted (day)", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
