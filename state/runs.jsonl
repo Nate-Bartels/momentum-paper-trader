@@ -122,3 +122,4 @@
 {"time": "2026-12-24T19:29:09+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-24T20:18:59+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
 {"time": "2026-12-24T22:07:56+00:00", "mode": "run", "status": "ok", "message": "decisions already made this session; stops maintained", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
+{"time": "2026-12-25T01:27:36+00:00", "mode": "eod", "status": "ok", "message": "equity 95,614.38, 0 positions", "trading_mode": "active", "strategy": "eb20d9bc7cb6"}
