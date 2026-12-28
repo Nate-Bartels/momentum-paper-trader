@@ -398,5 +398,45 @@
   },
   "mt-20261217-SN-sell": {
     "reason": "regime: market weak, exposure 10% > cap 0%; sold weakest-ranked"
+  },
+  "mt-20261228-GKOS-buy": {
+    "reason": "entry: rank #1 (0.1%), score 2.41; 12-1m +121%, 6m +93% (vs SPY +91%), 3m +81%; above 50/200d MA; 100% of 52w high",
+    "atr14": 10.592842857142859
+  },
+  "mt-20261228-XNCR-buy": {
+    "reason": "entry: rank #2 (0.2%), score 2.24; 12-1m +147%, 6m +144% (vs SPY +142%), 3m +54%; above 50/200d MA; 86% of 52w high",
+    "atr14": 2.0909071428571435
+  },
+  "mt-20261228-SN-buy": {
+    "reason": "entry: rank #3 (0.2%), score 2.18; 12-1m +102%, 6m +69% (vs SPY +67%), 3m +38%; above 50/200d MA; 93% of 52w high",
+    "atr14": 9.667900000000005
+  },
+  "mt-20261228-OKTA-buy": {
+    "reason": "entry: rank #4 (0.3%), score 2.08; 12-1m +122%, 6m +85% (vs SPY +83%), 3m +18%; above 50/200d MA; 99% of 52w high",
+    "atr14": 13.224407142857142
+  },
+  "mt-20261228-MRNA-buy": {
+    "reason": "entry: rank #5 (0.4%), score 2.06; 12-1m +604%, 6m +273% (vs SPY +271%), 3m +26%; above 50/200d MA; 93% of 52w high",
+    "atr14": 18.5214
+  },
+  "mt-20261228-HNGE-buy": {
+    "reason": "entry: rank #6 (0.5%), score 2.02; 12-1m +124%, 6m +66% (vs SPY +64%), 3m +37%; above 50/200d MA; 99% of 52w high",
+    "atr14": 4.159999999999999
+  },
+  "mt-20261228-PANW-buy": {
+    "reason": "entry: rank #7 (0.5%), score 1.88; 12-1m +88%, 6m +65% (vs SPY +63%), 3m +34%; above 50/200d MA; 100% of 52w high",
+    "atr14": 22.11678571428572
+  },
+  "mt-20261228-ATEN-buy": {
+    "reason": "entry: rank #10 (0.8%), score 1.75; 12-1m +74%, 6m +32% (vs SPY +30%), 3m +79%; above 50/200d MA; 99% of 52w high",
+    "atr14": 2.4865214285714288
+  },
+  "mt-20261228-BOX-buy": {
+    "reason": "entry: rank #11 (0.9%), score 1.75; 12-1m +54%, 6m +74% (vs SPY +72%), 3m +47%; above 50/200d MA; 92% of 52w high",
+    "atr14": 1.4059785714285715
+  },
+  "mt-20261228-UPBD-buy": {
+    "reason": "entry: rank #12 (0.9%), score 1.69; 12-1m +64%, 6m +57% (vs SPY +55%), 3m +99%; above 50/200d MA; 93% of 52w high",
+    "atr14": 1.795714285714286
   }
 }
