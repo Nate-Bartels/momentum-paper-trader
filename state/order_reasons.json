@@ -438,5 +438,35 @@
   "mt-20261228-UPBD-buy": {
     "reason": "entry: rank #12 (0.9%), score 1.69; 12-1m +64%, 6m +57% (vs SPY +55%), 3m +99%; above 50/200d MA; 93% of 52w high",
     "atr14": 1.795714285714286
+  },
+  "mt-stop-ATEN-202612281548": {
+    "reason": "stop-loss: protective stop at 34.58"
+  },
+  "mt-stop-BOX-202612281548": {
+    "reason": "stop-loss: protective stop at 34.00"
+  },
+  "mt-stop-GKOS-202612281548": {
+    "reason": "stop-loss: protective stop at 208.46"
+  },
+  "mt-stop-HNGE-202612281548": {
+    "reason": "stop-loss: protective stop at 97.81"
+  },
+  "mt-stop-MRNA-202612281548": {
+    "reason": "stop-loss: protective stop at 173.81"
+  },
+  "mt-stop-OKTA-202612281548": {
+    "reason": "stop-loss: protective stop at 173.39"
+  },
+  "mt-stop-PANW-202612281548": {
+    "reason": "stop-loss: protective stop at 375.13"
+  },
+  "mt-stop-SN-202612281548": {
+    "reason": "stop-loss: protective stop at 186.87"
+  },
+  "mt-stop-UPBD-202612281548": {
+    "reason": "stop-loss: protective stop at 23.45"
+  },
+  "mt-stop-XNCR-202612281548": {
+    "reason": "stop-loss: protective stop at 26.52"
   }
 }
