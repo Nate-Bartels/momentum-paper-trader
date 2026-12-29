@@ -1,5 +1,5 @@
 # Momentum paper-trading report
-_Generated 2026-12-28T23:58:53+00:00_
+_Generated 2026-12-29T01:13:41+00:00_
 
 Experiment: 2026-12-04 -> 2027-06-04  |  strategy `eb20d9bc7cb6`
 
