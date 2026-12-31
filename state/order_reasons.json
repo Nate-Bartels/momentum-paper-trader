@@ -498,5 +498,17 @@
   },
   "mt-20261231-GKOS-sell": {
     "reason": "regime: market weak, exposure 9% > cap 0%; sold weakest-ranked"
+  },
+  "mt-stop-ATEN-202612311252": {
+    "reason": "stop-loss: protective stop at 34.58"
+  },
+  "mt-stop-MRNA-202612311252": {
+    "reason": "stop-loss: protective stop at 173.81"
+  },
+  "mt-stop-UPBD-202612311252": {
+    "reason": "stop-loss: protective stop at 23.45"
+  },
+  "mt-stop-XNCR-202612311252": {
+    "reason": "stop-loss: protective stop at 26.52"
   }
 }
