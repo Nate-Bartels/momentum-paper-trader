@@ -13,11 +13,11 @@
     "cost_basis": "9358.3",
     "unrealized_pl": "381.64",
     "unrealized_plpc": "0.04078",
-    "unrealized_intraday_pl": "-239.54",
-    "unrealized_intraday_plpc": "-0.024",
+    "unrealized_intraday_pl": "0",
+    "unrealized_intraday_plpc": "0",
     "current_price": "47.98",
-    "lastday_price": "49.16",
-    "change_today": "-0.024"
+    "lastday_price": "47.98",
+    "change_today": "0"
   },
   {
     "asset_id": "b02df0cc-0a0a-4ecb-8e92-201b1044ea21",
@@ -29,15 +29,15 @@
     "qty_available": "0",
     "avg_entry_price": "231.74",
     "side": "long",
-    "market_value": "9424.1849",
+    "market_value": "9435.37",
     "cost_basis": "8574.38",
-    "unrealized_pl": "849.8049",
-    "unrealized_plpc": "0.09911",
-    "unrealized_intraday_pl": "-191.3751",
-    "unrealized_intraday_plpc": "-0.0199",
-    "current_price": "254.7077",
-    "lastday_price": "259.88",
-    "change_today": "-0.0199"
+    "unrealized_pl": "860.99",
+    "unrealized_plpc": "0.10041",
+    "unrealized_intraday_pl": "0",
+    "unrealized_intraday_plpc": "0",
+    "current_price": "255.01",
+    "lastday_price": "255.01",
+    "change_today": "0"
   },
   {
     "asset_id": "3a735b55-d864-4e95-bbb6-a021033f67ec",
@@ -53,11 +53,11 @@
     "cost_basis": "9503.04",
     "unrealized_pl": "-367.84",
     "unrealized_plpc": "-0.03871",
-    "unrealized_intraday_pl": "-94.24",
-    "unrealized_intraday_plpc": "-0.01021",
+    "unrealized_intraday_pl": "0",
+    "unrealized_intraday_plpc": "0",
     "current_price": "30.05",
-    "lastday_price": "30.36",
-    "change_today": "-0.01021"
+    "lastday_price": "30.05",
+    "change_today": "0"
   },
   {
     "asset_id": "a573a26d-6955-4ae5-bf19-b25d2994ec39",
@@ -73,10 +73,10 @@
     "cost_basis": "9016.8",
     "unrealized_pl": "-255",
     "unrealized_plpc": "-0.02828",
-    "unrealized_intraday_pl": "-58.65",
-    "unrealized_intraday_plpc": "-0.00665",
+    "unrealized_intraday_pl": "0",
+    "unrealized_intraday_plpc": "0",
     "current_price": "34.36",
-    "lastday_price": "34.59",
-    "change_today": "-0.00665"
+    "lastday_price": "34.36",
+    "change_today": "0"
   }
 ]
